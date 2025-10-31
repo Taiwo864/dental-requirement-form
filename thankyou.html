@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You – SmileCare Dental</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body class="bg-gradient-to-b from-teal-50 to-white flex flex-col items-center justify-center min-h-screen text-center">
+  <div class="p-8 bg-white rounded-2xl shadow-xl max-w-lg">
+    <img src="logo.svg" alt="SmileCare Logo" class="w-24 mx-auto mb-6">
+    <h1 class="text-3xl font-bold text-teal-600 mb-4">Thank You! 🎉</h1>
+    <p class="text-gray-600 text-lg mb-6">Your customization details have been successfully submitted.<br>  
+    You’ll be redirected to WhatsApp shortly to confirm your submission.</p>
+    <div class="animate-bounce text-4xl mb-4">💬</div>
+    <p class="text-sm text-gray-500">Redirecting in <span id="countdown">5</span> seconds...</p>
+  </div>
+
+  <script>
+    let count = 5;
+    const countdown = document.getElementById("countdown");
+    const whatsappNumber = "2349017896194";
+    const message = encodeURIComponent("Hello Taiwo, I've just submitted my SmileCare Dental customization form ✅");
+
+    const timer = setInterval(() => {
+      count--;
+      countdown.textContent = count;
+      if (count <= 0) {
+        clearInterval(timer);
+        window.location.href = 'https://wa.me/${whatsappNumber}?text=${message}';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
